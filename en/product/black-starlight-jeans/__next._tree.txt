@@ -1,0 +1,8 @@
+:HL["/fierce-by-dre-preview/_next/static/chunks/3c0eh_3wet0g3.css","style"]
+:HL["/fierce-by-dre-preview/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/fierce-by-dre-preview/_next/static/media/4a0b7dd978568ff2-s.p.3fofz6dws3mg0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"black-starlight-jeans","s":[]},"h":65632,"c":"$Q4"}]]
+2:[["children",{"s":"product","h":131136,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":[]},"h":196656,"c":"$Q2"}]]
+0:{"b":"aAkO76OQsaPrx_aVKUOXy","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

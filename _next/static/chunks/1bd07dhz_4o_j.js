@@ -1,0 +1,22 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,84605,e=>{"use strict";var t=e.i(43476),r=e.i(71645),n=e.i(75056),i=e.i(98903),a=e.i(38408),o=e.i(90072);let l=`
+uniform float uBend;
+varying vec2 vUv;
+void main(){
+  vUv = uv;
+  vec3 p = position;
+  p.z -= uBend*(p.x*p.x - 0.25);
+  gl_Position = projectionMatrix*modelViewMatrix*vec4(p, 1.0);
+}`,u=`
+uniform sampler2D uMap;
+uniform float uDim;
+uniform float uOpacity;
+uniform float uLoaded;
+varying vec2 vUv;
+void main(){
+  vec3 c = texture2D(uMap, vUv).rgb;
+  c = mix(vec3(0.91, 0.895, 0.87), c, uLoaded);
+  float g = dot(c, vec3(0.299, 0.587, 0.114));
+  c = mix(c, vec3(g), uDim*0.35);
+  c *= 1.0 - uDim*0.22;
+  gl_FragColor = vec4(c, uOpacity);
+}`,s=(e,t)=>{let r=(e%t+t)%t;return r>t/2&&(r-=t),r},d=(e,t)=>(e%t+t)%t;function f({images:e,index:n,onIndex:c,onReady:m}){let{viewport:p,size:v,gl:g}=(0,a.f)(),h=e.length,w=(0,r.useRef)({offset:n,target:n,vel:0,dragging:!1,moved:0,lastX:0,lastT:0,emitted:n,px:0,py:0}),M=(0,r.useRef)(null),x=(0,r.useRef)([]),y=(0,r.useRef)(0),E=(0,r.useMemo)(()=>{let t=new o.H5;return e.map(e=>{let r={uMap:{value:null},uDim:{value:0},uOpacity:{value:1},uLoaded:{value:0},uBend:{value:0}},n=t.load(e.src,()=>r.uLoaded.value=1);n.generateMipmaps=!0,n.minFilter=o.Q4,n.anisotropy=8,r.uMap.value=n;let i=new o.Zg({vertexShader:l,fragmentShader:u,uniforms:r,transparent:!0,depthWrite:!1});return{img:e,uniforms:r,material:i,geometry:new o.CQ(1,1,24,1),tex:n}})},[e]);return(0,r.useEffect)(()=>()=>{for(let e of E)e.tex.dispose(),e.material.dispose(),e.geometry.dispose()},[E]),(0,r.useEffect)(()=>{let e=w.current,t=d(Math.round(e.target),h);t!==n&&(e.target+=s(n-t,h),e.emitted=n)},[n,h]),(0,r.useEffect)(()=>{let e=g.domElement;e.style.touchAction="pan-y";let t=w.current,r=r=>{t.dragging=!0,t.moved=0,t.lastX=r.clientX,t.lastT=performance.now(),t.vel=0,e.setPointerCapture?.(r.pointerId)},n=r=>{let n=e.getBoundingClientRect();if(t.px=(r.clientX-n.left)/n.width*2-1,t.py=-((r.clientY-n.top)/n.height*2-1),!t.dragging)return;let i=performance.now(),a=r.clientX-t.lastX,o=Math.max(1,i-t.lastT)/1e3,l=-a/(.55*n.width);t.offset+=l,t.target=t.offset,t.vel=.6*t.vel+l/o*.4,t.moved+=Math.abs(a),t.lastX=r.clientX,t.lastT=i},i=()=>{if(!t.dragging)return;t.dragging=!1;let e=o.rB.clamp(.22*t.vel,-1.2,1.2);t.target=Math.round(t.offset+e)},a=()=>{t.px=0,t.py=0};return e.addEventListener("pointerdown",r),e.addEventListener("pointermove",n),e.addEventListener("pointerleave",a),window.addEventListener("pointerup",i),window.addEventListener("pointercancel",i),()=>{e.removeEventListener("pointerdown",r),e.removeEventListener("pointermove",n),e.removeEventListener("pointerleave",a),window.removeEventListener("pointerup",i),window.removeEventListener("pointercancel",i)}},[g]),(0,i.f)((e,t)=>{let r=Math.min(t,1/30),n=w.current;if(!n.dragging){let e=n.offset;if(n.offset+=(n.target-n.offset)*(1-Math.exp(-(7*r))),n.vel=(n.offset-e)/Math.max(r,1e-4),.002>Math.abs(n.target-n.offset)){n.offset=n.target;let e=d(Math.round(n.target),h);e!==n.emitted&&(n.emitted=e,c(e))}}let i=p.height*(v.width<640?.86:.8),a=o.rB.clamp(.05*n.vel,-.18,.18);for(let e=0;e<h;e++){let t=E[e],r=x.current[e];if(!r)continue;let l=i,u=l*t.img.w/t.img.h,d=p.width*(v.width<640?.84:.62);u>d&&(l=(u=d)*t.img.h/t.img.w);let f=1.35*u,c=s(e-n.offset,h),m=.72*c;r.scale.set(u,l,1),r.position.set(Math.sin(m)*f,0,(Math.cos(m)-1)*f),r.rotation.y=.85*m;let g=Math.abs(c);t.uniforms.uDim.value=Math.min(1,g),t.uniforms.uOpacity.value=1-o.rB.smoothstep(g,1.35,1.95),t.uniforms.uBend.value+=(a-t.uniforms.uBend.value)*.2,r.renderOrder=10-Math.round(3*g)}if(M.current){let e=1-Math.exp(-(4*r));M.current.rotation.y+=(.08*n.px-M.current.rotation.y)*e,M.current.rotation.x+=(-(.05*n.py)-M.current.rotation.x)*e}y.current<3&&3==++y.current&&m()}),(0,t.jsx)("group",{ref:M,children:E.map((e,r)=>(0,t.jsx)("mesh",{ref:e=>{x.current[r]=e},geometry:e.geometry,material:e.material},r))})}e.s(["default",0,function({active:e,...r}){return(0,t.jsx)(n.f,{className:"!absolute inset-0",dpr:[1,1.75],frameloop:e?"always":"never",gl:{antialias:!0,alpha:!0,powerPreference:"high-performance"},camera:{fov:30,position:[0,0,8],near:.1,far:40},"aria-hidden":"true",children:(0,t.jsx)(f,{...r})})}])},45259,function(e){e.n(e.i(84605))}]);
